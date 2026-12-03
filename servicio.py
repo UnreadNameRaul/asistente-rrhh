@@ -22,16 +22,27 @@ STEM = SnowballStemmer("spanish")
 STOP = set("a al de del el la los las un una unos unas por para como que en se con me mi te tu su es son y o".split())
 ANSWERS = {
     "saludo": "Hola, soy el asistente de Recursos Humanos. ¿En qué puedo ayudarte?",
-    "vacaciones": "Consulta el procedimiento y registra tu solicitud en el portal interno.",
-    "vacaciones_disponibles": "Consulta tu saldo personal en el portal interno de Recursos Humanos.",
-    "permisos": "Confirma con tu supervisor el procedimiento para solicitar un permiso.",
-    "incapacidad": "Consulta el canal oficial de RH para enviar un comprobante de incapacidad.",
-    "horario": "Confirma tu jornada asignada en el portal interno o con tu supervisor.",
-    "nomina": "Consulta el calendario de pagos y tus recibos en el portal interno.",
-    "prestaciones": "Consulta las prestaciones aplicables a tu puesto en el portal interno.",
-    "capacitacion": "Consulta el catálogo de capacitación de Recursos Humanos.",
+    "vacaciones": "Para pedir días de vacaciones, elige las fechas, verifica que tengas saldo y registra tu solicitud en el portal interno de Recursos Humanos. Confirma con tu supervisor cómo se aprueba antes de asumir que las fechas ya están autorizadas.",
+    "vacaciones_disponibles": "Consulta tu saldo personal en el portal interno de Recursos Humanos. Ahí puedes verificar cuántos días te quedan antes de solicitar fechas. El asistente no tiene acceso a tu saldo.",
+    "vacaciones_aclaracion": "¿Quieres pedir días de vacaciones o saber cuántos te quedan? También puedo orientarte si necesitas un permiso personal.",
+    "permisos": "Indica la fecha y cuánto tiempo necesitas ausentarte. Consulta con tu supervisor cómo registrar el permiso y quién debe autorizarlo.",
+    "incapacidad": "Si ya tienes un comprobante de incapacidad, avisa a tu supervisor y consulta el canal oficial de RH para enviarlo. Usa ese canal para compartir datos médicos.",
+    "horario": "Revisa tu jornada en el portal interno. Si quieres cambiar de turno o confirmar tu hora de entrada, consulta con tu supervisor.",
+    "nomina": "Consulta el calendario de pagos y tus recibos en el portal interno. Si falta un depósito o el importe es distinto, revisa el recibo del periodo antes de reportarlo.",
+    "prestaciones": "Consulta en el portal interno qué prestaciones aplican a tu puesto. Si buscas una en particular, dime cuál te interesa.",
+    "capacitacion": "Consulta el catálogo de capacitación en el portal interno. Si ya elegiste un curso, revisa sus fechas, requisitos y cómo inscribirte.",
     "contacto": "Usa el directorio interno para comunicarte con Recursos Humanos.",
     "despedida": "Gracias por utilizar el asistente de Recursos Humanos.",
+}
+
+TOPICS = {
+    "permisos": r"\b(?:permisos?|ausentarme|salir temprano|salir antes|faltar(?: al trabajo)?|asuntos? personales?)\b",
+    "incapacidad": r"\b(?:incapacidad(?:es)?|justificante medico|comprobante medico|reposo medico|licencia medica|me enferme|estoy enferm[oa])\b",
+    "horario": r"\b(?:horarios?|turnos?|entrada y salida|hora de (?:entrada|salida)|a que hora (?:entro|salgo))\b",
+    "nomina": r"\b(?:nomina|quincena|deposit(?:an|aron|o)|recibos? de (?:pago|nomina)|talon(?:es)? de pago|sueldo|salario|pagan|pago|pagos)\b",
+    "prestaciones": r"\b(?:prestacion(?:es)?|beneficios?|aguinaldo|prima vacacional|vales(?: de despensa)?)\b",
+    "capacitacion": r"\b(?:capacitacion(?:es)?|cursos?|taller(?:es)?|entrenamiento)\b",
+    "contacto": r"\b(?:correo|telefono|contacto|contactar|comunicarme|hablar)\b.*\b(?:recursos humanos|rh)\b|\b(?:recursos humanos|rh)\b.*\b(?:correo|telefono|contacto)\b",
 }
 
 
@@ -70,10 +81,34 @@ def text_model():
 
 def intent(text):
     normalized = normalize(text)
-    if re.search(r"\b(saldo|cuantos|cuantas|quedan|restan)\b", normalized) and "vacacion" in normalized:
-        return "vacaciones_disponibles", None
-    if re.search(r"\bprestacion(?:es)?\b", normalized):
-        return "prestaciones", None
+    vacation = re.search(r"\bvacacion(?:es)?\b", normalized)
+    days = re.search(r"\bdias?\b", normalized)
+    other_leave = re.search(r"\b(?:permisos?|incapacidad(?:es)?|enferm\w*|licencia(?:s)?|falt\w*)\b", normalized)
+    topics = [label for label, pattern in TOPICS.items() if re.search(pattern, normalized)]
+    if vacation or (days and not other_leave and not topics):
+        balance = re.search(r"\b(?:saldo|me (?:quedan|restan|tocan|corresponden)|dias? disponibles)\b", normalized)
+        request_days = re.search(
+            r"\b(?:pido|pedir|saco|sacar|solicito|solicitar|tramito|tramitar|agendo|agendar|"
+            r"programo|programar|aparto|apartar|tomo|tomar|tomarme|agarro|agarrar|"
+            r"meto|meter|registro|registrar|reservar)\b", normalized,
+        )
+        if balance or request_days or vacation or re.fullmatch(r"(?:oye )?dias?", normalized):
+            label = "vacaciones_aclaracion"
+            if bool(balance) != bool(request_days):
+                label = "vacaciones_disponibles" if balance else "vacaciones"
+            topics.insert(0, label)
+    # Preguntar por el pago de una prestación o el envío de un comprobante
+    # tiene un tema principal aunque se mencione nómina o a RH.
+    if "prestaciones" in topics and re.search(r"\b(?:aguinaldo|prima vacacional|vales)\b", normalized):
+        topics = [label for label in topics if label != "nomina"]
+    if "contacto" in topics and len(topics) > 1:
+        topics.remove("contacto")
+    if set(topics) == {"permisos", "incapacidad"} and re.search(r"\b(?:enferm\w*|medic\w*)\b", normalized):
+        return "incapacidad", None
+    if len(topics) > 1:
+        return "varios_temas", None
+    if topics:
+        return topics[0], None
     model = text_model()
     vectorizer, classifier = model.steps[0][1], model.steps[1][1]
     vector = vectorizer.transform([text])
@@ -113,7 +148,9 @@ def classify_picture(picture):
 
 def coordinate(text, document):
     label, confidence = intent(text) if text else (None, None)
-    reply = ANSWERS.get(label, "No pude identificar la consulta. Reformúlala o contacta a Recursos Humanos.") if text else ""
+    reply = ANSWERS.get(label, "No pude identificar la consulta. ¿Se trata de vacaciones, permisos, nómina, horario, prestaciones, incapacidad o capacitación?") if text else ""
+    if label == "varios_temas":
+        reply = "Veo más de un trámite en tu pregunta. ¿Cuál quieres revisar primero? Puedes escribirme una consulta a la vez."
     category = document["categoria"] if document else None
     if document and category is None:
         guidance = "El resultado visual es incierto. Confirma el tipo de documento con Recursos Humanos."
@@ -128,7 +165,7 @@ def coordinate(text, document):
         route = "consulta_y_documento" if text else "documento"
     else:
         guidance = ""
-        route = "consulta" if label else "aclaracion"
+        route = "consulta" if label and label not in {"vacaciones_aclaracion", "varios_temas"} else "aclaracion"
     result = {"respuesta": "\n\n".join(filter(None, (reply, guidance))),
               "intencion": label, "confianza_texto": confidence, "documento": document, "ruta": route}
     return result
