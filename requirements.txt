@@ -1,0 +1,6 @@
+Flask>=3.0,<4
+nltk>=3.9,<4
+Pillow>=10.4,<13
+scikit-learn>=1.5,<2
+requests>=2.32,<3
+streamlit>=1.40,<2

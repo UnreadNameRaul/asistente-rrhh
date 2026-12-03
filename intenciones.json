@@ -1,0 +1,442 @@
+[
+  {
+    "intencion": "saludo",
+    "texto": "hola"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "buenos dias"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "buenas tardes"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "buenas noches"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "que tal"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "saludos"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "hola asistente"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "como estas"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "buen dia"
+  },
+  {
+    "intencion": "saludo",
+    "texto": "hola recursos humanos"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "como solicito vacaciones"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "quiero pedir vacaciones"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "necesito vacaciones"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "solicitud de vacaciones"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "como pido vacaciones"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "vacaciones para diciembre"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "quiero salir de vacaciones"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "tramite de vacaciones"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "vacaciones laborales"
+  },
+  {
+    "intencion": "vacaciones",
+    "texto": "necesito solicitar vacaciones"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "cuantos dias de vacaciones tengo"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "cuantos dias me quedan"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "tengo vacaciones disponibles"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "saldo de vacaciones"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "cuantas vacaciones tengo"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "dias restantes de vacaciones"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "quiero saber mis vacaciones"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "dias disponibles"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "mis dias de descanso"
+  },
+  {
+    "intencion": "vacaciones_disponibles",
+    "texto": "cuantos dias puedo tomar"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "necesito un permiso"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "quiero faltar mañana"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "permiso personal"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "como solicito un permiso"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "quiero ausentarme"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "permiso para faltar"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "necesito faltar un dia"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "permiso laboral"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "solicitar permiso"
+  },
+  {
+    "intencion": "permisos",
+    "texto": "ausencia justificada"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "tengo una incapacidad medica"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "me siento enfermo"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "voy a faltar por enfermedad"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "necesito reportar una incapacidad"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "estoy incapacitado"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "tengo justificante medico"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "tengo receta medica"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "fui al doctor"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "incapacidad por enfermedad"
+  },
+  {
+    "intencion": "incapacidad",
+    "texto": "no podre asistir por salud"
+  },
+  {
+    "intencion": "horario",
+    "texto": "cual es mi horario"
+  },
+  {
+    "intencion": "horario",
+    "texto": "a que hora entro"
+  },
+  {
+    "intencion": "horario",
+    "texto": "a que hora salgo"
+  },
+  {
+    "intencion": "horario",
+    "texto": "horario laboral"
+  },
+  {
+    "intencion": "horario",
+    "texto": "hora de entrada"
+  },
+  {
+    "intencion": "horario",
+    "texto": "hora de salida"
+  },
+  {
+    "intencion": "horario",
+    "texto": "cuando inicia mi jornada"
+  },
+  {
+    "intencion": "horario",
+    "texto": "cuando termino de trabajar"
+  },
+  {
+    "intencion": "horario",
+    "texto": "horario de trabajo"
+  },
+  {
+    "intencion": "horario",
+    "texto": "que horario tengo"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "cuando pagan la nomina"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "fecha de pago"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "cuando depositan"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "informacion de sueldo"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "cuanto me pagan"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "cuando cae el pago"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "proximo deposito"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "pago quincenal"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "fecha de nomina"
+  },
+  {
+    "intencion": "nomina",
+    "texto": "consulta de salario"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "que prestaciones tengo"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "beneficios laborales"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "que beneficios ofrece la empresa"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "prestaciones disponibles"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "seguro medico"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "fondo de ahorro"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "aguinaldo"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "prima vacacional"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "prestaciones de ley"
+  },
+  {
+    "intencion": "prestaciones",
+    "texto": "beneficios de la empresa"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "hay cursos disponibles"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "quiero capacitarme"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "programas de entrenamiento"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "cursos de capacitacion"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "quiero tomar un curso"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "entrenamiento laboral"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "cursos para empleados"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "capacitacion disponible"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "diplomados internos"
+  },
+  {
+    "intencion": "capacitacion",
+    "texto": "desarrollo profesional"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "como contacto a recursos humanos"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "correo de recursos humanos"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "telefono de rh"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "datos de contacto"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "extension de rh"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "correo de rh"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "necesito contactar recursos humanos"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "como hablar con recursos humanos"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "informacion de contacto"
+  },
+  {
+    "intencion": "contacto",
+    "texto": "numero de recursos humanos"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "gracias"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "hasta luego"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "adios"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "nos vemos"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "muchas gracias"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "eso es todo"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "gracias por la ayuda"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "hasta pronto"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "que tengas buen dia"
+  },
+  {
+    "intencion": "despedida",
+    "texto": "perfecto gracias"
+  }
+]
